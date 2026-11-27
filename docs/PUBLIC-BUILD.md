@@ -27,3 +27,9 @@ Generic public CI artifacts contain placeholder endpoints and no private signing
 Combines the daily digest inbox and switch, Android daily notification filtering, order product images with safe placeholders, and default collapsed quota platform/content cards. Reports expand without marking read; the read action remains explicit. Missing payment, refund, logistics and bill data remain unknown. Preserves the existing owner isolation, cached source freshness, notification permission and foreground monitoring behavior.
 
 Local validation: 153 shared Flutter tests plus the integrated preview test, 14 Android release JVM tests, Dart analysis, Python tests and source export scan passed. Both Android release and unsigned iOS device builds succeeded locally with Xcode 27.2. Production configuration and signing were performed privately on the existing server. Signed candidates are distinct from public placeholder artifacts. No claim of TestFlight upload, update-feed publication, real-device installation or notification receipt is made by these build checks.
+
+# 2.13.10 (58) 卡片内嵌二维码显示
+
+插件页 items 支持内嵌 base64 图片：公众号发表卡在发码流程落图后直接在卡片渲染二维码大图（240px，便于另一设备扫屏识别），图片加载失败有占位提示；保留原下载打开方式作为兜底。清单与 OTA 语义未变，额度/隐私数据处理未改动。
+
+验证：源码 commit `aecc6639016ac27c1668514bb2db1159ff30fa0e`，GitHub Actions run `45977992497` 通过 verify（dart analyze、flutter test 170 项、Python 测试、export_public 隐私扫描）与 Android/iOS 双平台构建。Android 产物在私有发布环境注入运行时配置（assets/flutter_assets/assets/runtime-config.json，与 2.13.9 (56) 相同的生产端点，非仓库占位配置）、zipalign 对齐并以 B5 家族钥匙（notesvault，证书 SHA-256 b5aaac0e…473e4，与线上 2.13.9 (56) 逐字节一致）签名；发布包 SHA-256 `562732c9f0f67f2d39e7d6fbc2dcace021e7ddf1f82ec978a4176c7e4da6297e`（44456421 字节）已登记 d.zhangyue.site/notesvault.json 与下载站清单并经 CDN 实测回读。Android 真机覆盖安装与卡片扫码显示待安装后验证；iOS 仅通用构建通过，未签名、未上 TestFlight、未真机验证。
