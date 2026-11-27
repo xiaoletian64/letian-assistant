@@ -41,7 +41,7 @@ bool _updateDialogVisible = false;
 String get baseUrl => runtimeConfig.apiBaseUrl;
 String get otaUrl => runtimeConfig.updateManifestUrl;
 const currentVersion = '2.13.9';
-const currentVersionCode = 56;
+const currentVersionCode = 57;
 
 Future<Map<String, dynamic>?> checkOta() async {
   if (defaultTargetPlatform == TargetPlatform.iOS ||
