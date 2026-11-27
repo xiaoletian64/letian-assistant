@@ -582,6 +582,19 @@ class CollapsibleContentCard extends StatelessWidget {
               style: const TextStyle(height: 1.65),
             ),
           ),
+        if ('${item['image'] ?? ''}'.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Center(
+              child: Image.memory(
+                base64Decode('${item['image']}'),
+                height: 240,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) =>
+                    const Text('二维码加载失败，请下拉刷新'),
+              ),
+            ),
+          ),
         if (onOpen != null)
           TextButton.icon(
             onPressed: onOpen,
